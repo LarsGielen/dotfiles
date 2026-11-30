@@ -15,7 +15,7 @@ export WINEPREFIX="$PREFIX" WINEARCH=win64 WINEDEBUG=-all
 # winemenubuilder is off so Wine adds no menu entries or URL handlers for Chrome.
 export WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d"
 
-install_packages wine winetricks
+install_packages wine winetricks 7zip
 
 # Wine's default Windows version is 10, which current Chrome requires.
 if [ -f "$PREFIX/system.reg" ]; then
@@ -47,16 +47,29 @@ install_chrome() {
         return 0
     fi
 
-    local download_dir
-    download_dir="$(mktemp -d)"
+    local work installer
+    work="$(mktemp -d)"
+    # shellcheck disable=SC2064 # expand now: $work is local and gone by exit
+    trap "rm -rf '$work'" EXIT
     info "Downloading the Windows Chrome installer..."
-    run_progress curl -fL -o "$download_dir/ChromeSetup.exe" "$CHROME_INSTALLER_URL"
-    info "Installing Chrome into the prefix..."
-    run_quiet wine "$download_dir/ChromeSetup.exe" /silent /install
-    run_cmd wineserver --wait
-    rm -rf "$download_dir"
+    run_progress curl -fL -o "$work/ChromeSetup.exe" "$CHROME_INSTALLER_URL"
 
-    [ -f "$CHROME" ] || die "Chrome installer finished but $CHROME is missing"
+    # Running the installer crashes in its 32-bit Google Updater wrapper under
+    # Wine, so Chrome is unpacked from it instead. The nesting is
+    # ChromeSetup.exe > updater.7z > <version>_chrome_installer.exe > chrome.7z,
+    # and chrome.7z's Chrome-bin/ is the Application directory, Widevine included.
+    info "Unpacking Chrome into the prefix..."
+    run_quiet 7z x -y -o"$work/setup" "$work/ChromeSetup.exe"
+    run_quiet 7z x -y -o"$work/updater" "$work/setup/updater.7z"
+    installer="$(find "$work/updater" -name '*_chrome_installer.exe' -print -quit)"
+    [ -n "$installer" ] || die "No Chrome installer found inside $CHROME_INSTALLER_URL"
+    run_quiet 7z x -y -o"$work/installer" "$installer"
+    run_quiet 7z x -y -o"$work/chrome" "$work/installer/chrome.7z"
+
+    mkdir -p "$(dirname "$CHROME")"
+    cp -a "$work/chrome/Chrome-bin/." "$(dirname "$CHROME")/"
+
+    [ -f "$CHROME" ] || die "Unpacked Chrome but $CHROME is missing"
     ok "chrome installed"
 }
 
