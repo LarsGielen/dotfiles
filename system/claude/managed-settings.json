@@ -28,6 +28,14 @@
                 "/root",
                 "/etc/ssh"
             ],
+            "allowRead": [
+                "~/.rustup",
+                "~/.cargo"
+            ],
+            "allowWrite": [
+                "~/.cargo/registry",
+                "~/.cargo/git"
+            ],
             "denyWrite": [
                 "~/.claude/settings.json",
                 "~/.claude/settings.local.json",
@@ -46,12 +54,22 @@
                 "files.pythonhosted.org",
                 "archlinux.org",
                 "wiki.archlinux.org",
-                "aur.archlinux.org"
+                "aur.archlinux.org",
+                "crates.io",
+                "*.crates.io",
+                "docs.rs",
+                "*.docs.rs",
+                "bevy.org",
+                "*.bevy.org",
+                "bevyengine.org",
+                "*.bevyengine.org"
             ]
         }
     },
     "permissions": {
         "deny": [
+            "Read(~/gdrive/**)",
+            "Read(~/Workspace/**)",
             "Bash(rm -rf /:*)",
             "Bash(rm -rf ~:*)",
             "Bash(git push --force:*)",
@@ -71,15 +89,12 @@
             "Read(~/.config/vivaldi/**)",
             "Read(~/.cache/vivaldi/**)",
             "Read(~/.local/share/keyrings/**)",
-            "Read(~/gdrive/**)",
-            "Read(~/Workspace/**)",
             "Read(~/.claude/ssh/**)",
             "Read(~/.claude/backups/**)",
             "Read(~/.bash_history*)",
             "Read(~/.zsh_history*)",
             "Read(~/.claude.json*)",
             "Read(~/.claude/history.jsonl*)",
-            "Read(//mnt/**)",
             "Read(//root/**)",
             "Read(//etc/ssh/**)",
             "Read(./.env)",
