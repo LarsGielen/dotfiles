@@ -64,6 +64,34 @@ theme switch              # show the active palette and the alternatives
 Ships with `gruvbox` (default) and `catppuccin`. Add a palette by copying a
 `[palettes.*]` block and filling in its `[ui]` and `[ansi]` colours.
 
+## Claude Code
+
+`system/claude/managed-settings.json` is installed root-owned to
+`/etc/claude-code/` by the `agents` module, so Claude can't loosen it and no
+user or project setting overrides it. JSON takes no comments, so the reasoning
+lives here:
+
+- **File tools** (Read/Edit/Write) only reach the working directories: the
+  folder Claude starts in plus any added with `--add-dir` / `/add-dir`. The
+  `deny` list is a second net for credential stores, in case a broad directory
+  such as `~` is ever added.
+- **Shell commands** run in the bubblewrap sandbox, which fails closed and has
+  no unsandboxed escape hatch. It hides all of `~` except the project and the
+  toolchain folders in `allowRead`, other programs' files in `/tmp` (Claude's
+  own `$TMPDIR` stays usable), and removable or extra drives under `/mnt`,
+  `/media` and `/run/media`. It writes only to the project, `$TMPDIR`
+  and the package caches in `allowWrite`. `allowManagedReadPathsOnly` stops a
+  cloned repo's `.claude/settings.json` from re-opening paths.
+- Because the sandbox contains them, sandboxed commands run without a prompt.
+- **Network** from the sandbox reaches the listed GitHub and package-registry
+  domains; anything else prompts.
+- Commands that need your credentials (`git push` over SSH, `gh`) can't run
+  inside the sandbox; run them yourself.
+
+Give a project access to another folder with `claude --add-dir <path>`, or
+persistently with `permissions.additionalDirectories` in its
+`.claude/settings.local.json`.
+
 ## Layout
 
 | Path | What |

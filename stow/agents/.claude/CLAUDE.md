@@ -32,3 +32,8 @@
 - Do not claim a check passed unless it was actually run.
 - If validation cannot be run, state what was not run and why.
 - Handle errors and edge cases at appropriate boundaries; do not silently swallow failures.
+
+# Sandbox
+
+- File access is limited to the working directories, and shell commands run in a sandbox that hides most of `$HOME` and only reaches allowed network domains.
+- When something is blocked, say what was blocked and ask the user to add the directory (`/add-dir`) or domain. Do not work around the sandbox through other tools, copies, or encodings.
