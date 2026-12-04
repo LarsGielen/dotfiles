@@ -92,6 +92,13 @@ Give a project access to another folder with `claude --add-dir <path>`, or
 persistently with `permissions.additionalDirectories` in its
 `.claude/settings.local.json`.
 
+`system/claude/settings.json` holds your user settings. Allow rules for
+`sed -i` and `python3` aren't there on purpose: auto mode suspends interpreter
+wildcards and still asks before in-place edits, so they would never apply. It
+is copied to `~/.claude/settings.json`, not
+symlinked: Claude can edit the repo copy, but a change only goes live once you
+review it and run `dot-install agents`.
+
 ## Layout
 
 | Path | What |

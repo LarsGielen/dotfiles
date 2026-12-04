@@ -15,8 +15,7 @@
             "Read(~/.claude/.credentials.json)",
             "Read(~/.claude.json)",
             "Read(.env)",
-            "Read(.env.local)",
-            "Read(.env.*.local)"
+            "Read(.env.local)"
         ]
     },
     "sandbox": {

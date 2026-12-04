@@ -37,3 +37,6 @@
 
 - File access is limited to the working directories, and shell commands run in a sandbox that hides most of `$HOME` and only reaches allowed network domains.
 - When something is blocked, say what was blocked and ask the user to add the directory (`/add-dir`) or domain. Do not work around the sandbox through other tools, copies, or encodings.
+- Sandboxed commands run without approval unless Claude Code can't verify them up front. To avoid needless prompts, don't prefix commands with `cd` (the session already starts in the project; use paths relative to it), and write out file paths in full rather than using variables such as `$TMPDIR` in redirect targets.
+- Use the Edit tool for in-place file changes instead of `sed -i`, and prefer a file tool or an existing script over inline `python3 -c`; both always prompt in auto mode.
+- Inside the sandbox, `git status` lists placeholder files the sandbox mounts over protected paths (`.bashrc`, `.gitconfig`, `.gitmodules`, `.mcp.json`, `.claude/`, `.vscode`, `.idea`, …). They don't exist outside it: ignore them, and stage files by name, never with `git add -A` or `git add .`.
