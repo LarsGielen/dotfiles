@@ -3,10 +3,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 
 # One call: stow links the whole package, so every target must be cleared first.
 # --no-folding keeps stow from symlinking ~/.local itself on a fresh machine.
-stow_config --no-folding agents ~/.config/agents ~/.config/claude-desktop-flags.conf ~/.local/share/icons/hicolor/scalable/apps/claude-code.svg ~/.claude/settings.json
-
-run_cmd mkdir -p ~/.claude
-run_cmd ln -sfn ~/.config/agents/CLAUDE.md ~/.claude/CLAUDE.md
+stow_config --no-folding agents ~/.config/claude-desktop-flags.conf ~/.local/share/icons/hicolor/scalable/apps/claude-code.svg ~/.claude/settings.json ~/.claude/CLAUDE.md
 
 if command -v claude >/dev/null 2>&1; then
     ok "claude code already installed"
