@@ -34,7 +34,7 @@
 	"toolbar": { "breadcrumbs": true, "quick_actions": false },
 	"tabs": { "file_icons": true },
 	"current_line_highlight": "none",
-	"title_bar": { "show_sign_in": false, "show_branch_name": false, "show_onboarding_banner": false, "show_branch_status_icon": false, "show_project_items": false, "show_user_menu": false, "show_user_picture": false, "show_worktree_name": false, "show_menus": false },
+	"title_bar": { "show": "never", "show_sign_in": false, "show_branch_name": false, "show_onboarding_banner": false, "show_branch_status_icon": false, "show_project_items": false, "show_user_menu": false, "show_user_picture": false, "show_worktree_name": false, "show_menus": false },
 	"tab_bar": { "show": false },
 	// "status_bar": { "experimental.show": false },
 	"scrollbar": { "show": "never" },
@@ -42,6 +42,7 @@
 	"selection_highlight": false,
 	"cursor_blink": false,
 	"cursor_shape": "bar",
+	"relative_line_numbers": "enabled",
 
 	"project_panel": { "dock": "right", "default_width": 400, "hide_root": true, "auto_fold_dirs": false, "entry_spacing": "standard", "starts_open": false },
 	"outline_panel": { "dock": "left",  "default_width": 400 },
@@ -73,6 +74,7 @@
 
 	"auto_install_extensions": {
 		"lua": true,
+		"toml":true
 	},
 
 	// lsp settings
